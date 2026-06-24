@@ -1,0 +1,29 @@
+import { createApp } from 'vue'
+import { createPinia } from 'pinia'
+import ElementPlus from 'element-plus'
+import 'element-plus/dist/index.css'
+import * as ElementPlusIconsVue from '@element-plus/icons-vue'
+
+import App from './App.vue'
+import router from './router'
+import './styles/global.scss'
+
+// 创建 Vue 应用实例
+const app = createApp(App)
+
+// 注册 Pinia 状态管理
+app.use(createPinia())
+
+// 注册 Vue Router 路由
+app.use(router)
+
+// 注册 Element Plus 组件库
+app.use(ElementPlus)
+
+// 全局注册 Element Plus 图标
+for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
+  app.component(key, component)
+}
+
+// 挂载应用
+app.mount('#app')

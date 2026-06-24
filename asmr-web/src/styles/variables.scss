@@ -1,0 +1,75 @@
+// ==================== SCSS 全局变量定义 ====================
+// B站风格配色方案
+
+// 主色调
+$color-primary: #FB7299;       // 主色 - 粉色
+$color-primary-light: #fc8bab; // 主色浅
+$color-primary-dark: #e85d85;  // 主色深
+$color-secondary: #00AEEC;     // 辅色 - 蓝色
+$color-secondary-light: #2bc4f0;
+$color-secondary-dark: #0099cc;
+
+// 功能色
+$color-success: #67c23a;
+$color-warning: #e6a23c;
+$color-danger: #f56c6c;
+$color-info: #909399;
+
+// 背景色
+$bg-page: #F4F5F7;       // 页面背景
+$bg-card: #ffffff;        // 卡片背景
+$bg-hover: #f0f1f3;      // 悬停背景
+$bg-dark: #1a1a2e;       // 深色背景
+
+// 文字颜色
+$text-primary: #18191c;   // 主文字
+$text-regular: #61666d;   // 常规文字
+$text-secondary: #9499a0; // 次要文字
+$text-placeholder: #c9ccd0;
+$text-white: #ffffff;
+
+// 边框颜色
+$border-base: #e3e5e7;
+$border-light: #f0f1f3;
+$border-dark: #c9ccd0;
+
+// 圆角
+$radius-sm: 4px;
+$radius-md: 6px;
+$radius-lg: 10px;
+$radius-xl: 16px;
+$radius-round: 50%;
+
+// 阴影
+$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+$shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+$shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+$shadow-hover: 0 6px 16px rgba(251, 114, 153, 0.2);
+
+// 间距
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-xxl: 48px;
+
+// 字号
+$font-size-xs: 12px;
+$font-size-sm: 13px;
+$font-size-base: 14px;
+$font-size-md: 16px;
+$font-size-lg: 18px;
+$font-size-xl: 20px;
+$font-size-xxl: 24px;
+$font-size-title: 28px;
+
+// 过渡动画
+$transition-fast: 0.15s ease;
+$transition-base: 0.25s ease;
+$transition-slow: 0.4s ease;
+
+// 布局尺寸
+$header-height: 56px;
+$sidebar-width: 200px;
+$content-max-width: 1200px;

@@ -1,0 +1,79 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: asmr-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: asmr_dev_2026
+      MYSQL_DATABASE: asmr
+      MYSQL_CHARSET: utf8mb4
+      MYSQL_COLLATION: utf8mb4_unicode_ci
+    volumes:
+      - ./data/mysql:/var/lib/mysql
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    restart: unless-stopped
+    networks:
+      - asmr-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: asmr-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./data/redis:/data
+    command: redis-server --appendonly yes --requirepass asmr_dev_2026
+    restart: unless-stopped
+    networks:
+      - asmr-net
+
+  elasticsearch:
+    image: elasticsearch:8.11.0
+    container_name: asmr-es
+    ports:
+      - "9200:9200"
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms256m -Xmx256m
+    volumes:
+      - ./data/es:/usr/share/elasticsearch/data
+    restart: unless-stopped
+    networks:
+      - asmr-net
+
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    container_name: asmr-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: asmr
+      RABBITMQ_DEFAULT_PASS: asmr_dev_2026
+    volumes:
+      - ./data/rabbitmq:/var/lib/rabbitmq
+    restart: unless-stopped
+    networks:
+      - asmr-net
+
+  nginx:
+    image: nginx:alpine
+    container_name: asmr-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - asmr-api
+    restart: unless-stopped
+    networks:
+      - asmr-net
+
+networks:
+  asmr-net:
+    driver: bridge

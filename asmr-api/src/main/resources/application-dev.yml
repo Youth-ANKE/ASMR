@@ -1,0 +1,19 @@
+# ========== 开发环境配置 ==========
+logging:
+  level:
+    root: info
+    com.asmr: debug
+    com.asmr.mapper: debug
+    org.springframework.web: debug
+
+spring:
+  # 开发环境开启热部署
+  devtools:
+    restart:
+      enabled: true
+      additional-paths: src/main/java
+
+# 开发环境 Swagger 文档完全开放
+knife4j:
+  enable: true
+  production: false

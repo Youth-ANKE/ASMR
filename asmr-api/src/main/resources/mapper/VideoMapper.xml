@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.asmr.mapper.VideoMapper">
+
+    <!-- 通用结果映射 -->
+    <resultMap id="VideoResultMap" type="com.asmr.entity.Video">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="title" property="title"/>
+        <result column="description" property="description"/>
+        <result column="cover_url" property="coverUrl"/>
+        <result column="video_url" property="videoUrl"/>
+        <result column="original_url" property="originalUrl"/>
+        <result column="duration" property="duration"/>
+        <result column="category" property="category"/>
+        <result column="tags" property="tags"/>
+        <result column="play_count" property="playCount"/>
+        <result column="like_count" property="likeCount"/>
+        <result column="coin_count" property="coinCount"/>
+        <result column="danmu_count" property="danmuCount"/>
+        <result column="comment_count" property="commentCount"/>
+        <result column="status" property="status"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <!-- 通用列 -->
+    <sql id="Base_Column_List">
+        id, user_id, title, description, cover_url, video_url, original_url,
+        duration, category, tags, play_count, like_count, coin_count,
+        danmu_count, comment_count, status, created_at, updated_at
+    </sql>
+
+    <!--
+        查询推荐视频
+        按分类和热度(播放量 + 点赞数 + 投币数)排序
+        只返回已通过审核(status=1)的视频
+    -->
+    <select id="selectRecommendVideos" resultMap="VideoResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM t_video
+        WHERE status = 1
+        <if test="category != null and category != ''">
+            AND category = #{category}
+        </if>
+        ORDER BY (play_count + like_count + coin_count) DESC, created_at DESC
+        LIMIT 20
+    </select>
+
+</mapper>
